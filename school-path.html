@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOÀNG GIA MINH 11A8 | SCHOOL PATH</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00FF7F;
+    --blue: #00BFFF;
+    --orange: #FF6B00;
+    --bg: #F5F7FA;
+    --card: #FFFFFF;
+    --dark: #0D1117;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --glow-green: 0 0 12px rgba(0,255,127,0.6), 0 0 24px rgba(0,255,127,0.3);
+    --glow-orange: 0 0 12px rgba(255,107,0,0.6), 0 0 24px rgba(255,107,0,0.3);
+    --glow-blue: 0 0 12px rgba(0,191,255,0.6), 0 0 24px rgba(0,191,255,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--dark);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,255,127,0.08) 0%, rgba(0,191,255,0.06) 50%, rgba(255,107,0,0.08) 100%);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    color: #fff;
+    line-height: 1;
+  }
+  .header-title span.accent-g { color: var(--green); text-shadow: var(--glow-green); }
+  .header-title span.accent-o { color: var(--orange); text-shadow: var(--glow-orange); }
+  .header-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 3px;
+  }
+  .header-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: var(--dark);
+    background: var(--green);
+    padding: 6px 14px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    box-shadow: var(--glow-green);
+  }
+  .header-stats {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .hstat {
+    text-align: center;
+  }
+  .hstat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--orange);
+    text-shadow: var(--glow-orange);
+    line-height: 1;
+  }
+  .hstat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+  }
+  .divider-v { width: 1px; height: 36px; background: rgba(255,255,255,0.12); }
+
+  /* ===== TICKER ===== */
+  .ticker {
+    background: var(--orange);
+    padding: 6px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+  .ticker-track {
+    display: inline-block;
+    animation: ticker 22s linear infinite;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .main-wrap {
+    display: grid;
+    grid-template-columns: 72px 1fr 220px;
+    grid-template-rows: auto auto;
+    gap: 0;
+    min-height: calc(100vh - 110px);
+  }
+
+  /* ===== SIDEBAR LEFT ===== */
+  .sidebar-left {
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0;
+    gap: 24px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  .sicon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sicon:hover .sicon-circle { box-shadow: var(--glow-blue); border-color: var(--blue); }
+  .sicon-circle {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    background: rgba(255,255,255,0.04);
+    transition: all 0.2s;
+  }
+  .sicon-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    width: 60px;
+  }
+  .sicon.active .sicon-circle {
+    background: rgba(0,255,127,0.12);
+    border-color: var(--green);
+    box-shadow: var(--glow-green);
+  }
+  .sicon.active .sicon-label { color: var(--green); }
+
+  /* ===== MAP AREA ===== */
+  .map-area {
+    position: relative;
+    background: #EDF2F7;
+    overflow: hidden;
+    min-height: 580px;
+  }
+  .map-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(rgba(200,215,230,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,215,230,0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .map-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(0,191,255,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(0,255,127,0.05) 0%, transparent 50%);
+  }
+  .map-svg-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+  }
+  svg.map-svg {
+    width: 100%;
+    height: 580px;
+    display: block;
+  }
+
+  /* ===== LANDMARK DOTS ===== */
+  .landmark-dot {
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .landmark-dot:hover .lm-ring { r: 22; }
+  .landmark-dot:hover .lm-inner { filter: brightness(1.2); }
+
+  /* ===== POPUP ===== */
+  .popup-overlay {
+    position: fixed; inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(13,17,23,0.6);
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s ease;
+  }
+  .popup-overlay.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .popup-card {
+    background: #fff;
+    border-radius: 20px;
+    width: 340px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,255,127,0.3);
+    animation: slideUp 0.25s ease;
+    position: relative;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px) scale(0.96); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  .popup-img-wrap {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+    background: #dde4ee;
+  }
+  .popup-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .popup-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: var(--dark);
+    background: var(--green);
+    padding: 3px 12px;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    box-shadow: var(--glow-green);
+  }
+  .popup-close {
+    position: absolute; top: 10px; right: 10px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(13,17,23,0.7);
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+  .popup-body {
+    padding: 18px 20px 20px;
+  }
+  .popup-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+    color: var(--text);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .popup-type {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .popup-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .pstat {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .pstat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.25rem;
+    color: var(--orange);
+    text-shadow: 0 0 8px rgba(255,107,0,0.4);
+    line-height: 1;
+  }
+  .pstat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ===== SIDEBAR RIGHT ===== */
+  .sidebar-right {
+    background: var(--dark);
+    border-left: 1px solid rgba(255,255,255,0.06);
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sr-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 8px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 14px 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .stat-card.green::before { background: var(--green); box-shadow: var(--glow-green); }
+  .stat-card.orange::before { background: var(--orange); box-shadow: var(--glow-orange); }
+  .stat-card.blue::before { background: var(--blue); box-shadow: var(--glow-blue); }
+  .sc-icon { font-size: 1.5rem; margin-bottom: 6px; }
+  .sc-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem;
+    line-height: 1;
+    color: #fff;
+  }
+  .sc-val.green { color: var(--green); text-shadow: var(--glow-green); }
+  .sc-val.orange { color: var(--orange); text-shadow: var(--glow-orange); }
+  .sc-val.blue { color: var(--blue); text-shadow: var(--glow-blue); }
+  .sc-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .progress-bar {
+    margin-top: 8px;
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+  }
+  .progress-fill.green { background: var(--green); box-shadow: var(--glow-green); width: 68%; }
+  .progress-fill.orange { background: var(--orange); box-shadow: var(--glow-orange); width: 82%; }
+  .progress-fill.blue { background: var(--blue); box-shadow: var(--glow-blue); width: 55%; }
+
+  .route-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .rstep {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    position: relative;
+  }
+  .rstep:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 9px; top: 24px;
+    width: 1px;
+    height: calc(100% - 8px);
+    background: rgba(255,255,255,0.1);
+    border-left: 1px dashed rgba(255,107,0,0.3);
+  }
+  .rstep-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(255,107,0,0.15);
+    border: 1.5px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.7rem;
+    color: var(--orange);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .rstep-dot.home { background: rgba(0,255,127,0.15); border-color: var(--green); color: var(--green); }
+  .rstep-dot.school { background: rgba(0,191,255,0.15); border-color: var(--blue); color: var(--blue); }
+  .rstep-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.2;
+  }
+  .rstep-dist {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.3);
+    margin-top: 1px;
+  }
+
+  /* ===== TRIP LOG ===== */
+  .trip-log-section {
+    grid-column: 1 / -1;
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 28px 32px 32px;
+  }
+  .tl-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .tl-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 4px;
+    color: #fff;
+  }
+  .tl-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,107,0,0.5), transparent);
+  }
+  .tl-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--dark);
+    background: var(--orange);
+    padding: 4px 12px;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  .timeline {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,107,0,0.3) transparent;
+  }
+  .tl-item {
+    flex-shrink: 0;
+    width: 160px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tl-item:hover .tl-card { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(255,107,0,0.2); }
+  .tl-item:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -12px; top: 60px;
+    color: var(--orange);
+    font-size: 1.1rem;
+    opacity: 0.6;
+    z-index: 2;
+    text-shadow: var(--glow-orange);
+  }
+  .tl-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-right: 24px;
+    transition: all 0.2s;
+  }
+  .tl-card-img {
+    height: 90px;
+    background: #1a2030;
+    overflow: hidden;
+    position: relative;
+  }
+  .tl-card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.85;
+  }
+  .tl-card-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    background: linear-gradient(135deg, #1a2535, #0d1117);
+  }
+  .tl-lm-badge {
+    position: absolute;
+    top: 6px; left: 6px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.75rem;
+    color: var(--dark);
+    box-shadow: var(--glow-orange);
+  }
+  .tl-card-body {
+    padding: 10px 10px 12px;
+  }
+  .tl-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.2;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tl-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .tl-chip {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--dark);
+  }
+  .tl-chip.green { background: var(--green); }
+  .tl-chip.orange { background: var(--orange); }
+  .tl-chip.blue { background: var(--blue); }
+
+  /* ===== ROAD ANIMATION ===== */
+  @keyframes dash {
+    to { stroke-dashoffset: -24; }
+  }
+  .road-animated {
+    animation: dash 0.8s linear infinite;
+  }
+
+  /* ===== PULSE ===== */
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  .pulse { animation: pulse 2s ease-in-out infinite; }
+
+  @keyframes ping {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+  .ping { animation: ping 1.8s ease-out infinite; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="header-title">
+        <span class="accent-g">HOÀNG GIA MINH</span>
+        &nbsp;<span style="color:rgba(255,255,255,0.3)">|</span>&nbsp;
+        <span class="accent-o">11A8</span>
+        &nbsp;<span style="color:rgba(255,255,255,0.2)">•</span>&nbsp;
+        <span style="color:#fff">SCHOOL PATH</span>
+      </div>
+      <div class="header-subtitle">LỘ TRÌNH ĐẾN TRƯỜNG • TRƯỜNG THPT QUỐC OAI</div>
+    </div>
+    <div class="header-stats">
+      <div class="hstat">
+        <div class="hstat-val">7.4</div>
+        <div class="hstat-label">KM</div>
+      </div>
+      <div class="divider-v"></div>
+      <div class="hstat">
+        <div class="hstat-val">13</div>
+        <div class="hstat-label">PHÚT</div>
+      </div>
+      <div class="divider-v"></div>
+      <div class="hstat">
+        <div class="hstat-val">5</div>
+        <div class="hstat-label">MỐC</div>
+      </div>
+      <div class="divider-v"></div>
+      <div class="header-badge">🏍 XE MÁY</div>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    🏁 NHÀHOME → ĐL. HÀ TRẦN → NGHĨA HƯƠNG → Đ. TIỂU LY → Đ. BẮC NAM → Đ. PHỐ HUYỆN → TRƯỜNG THPT QUỐC OAI &nbsp;•&nbsp;
+    7.4 KM &nbsp;•&nbsp; 13 PHÚT &nbsp;•&nbsp; TIẾT KIỆM 9% NHIÊN LIỆU &nbsp;•&nbsp;
+    🏁 NHÀHOME → ĐL. HÀ TRẦN → NGHĨA HƯƠNG → Đ. TIỂU LY → Đ. BẮC NAM → Đ. PHỐ HUYỆN → TRƯỜNG THPT QUỐC OAI &nbsp;•&nbsp;
+    7.4 KM &nbsp;•&nbsp; 13 PHÚT &nbsp;•&nbsp; TIẾT KIỆM 9% NHIÊN LIỆU &nbsp;•&nbsp;
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- SIDEBAR LEFT -->
+  <aside class="sidebar-left">
+    <div class="sicon active">
+      <div class="sicon-circle">🗺️</div>
+      <div class="sicon-label">BẢN ĐỒ</div>
+    </div>
+    <div class="sicon">
+      <div class="sicon-circle">📍</div>
+      <div class="sicon-label">MỐC</div>
+    </div>
+    <div class="sicon">
+      <div class="sicon-circle">📊</div>
+      <div class="sicon-label">THỐNG KÊ</div>
+    </div>
+    <div class="sicon">
+      <div class="sicon-circle">🏆</div>
+      <div class="sicon-label">KỶ LỤC</div>
+    </div>
+    <div class="sicon">
+      <div class="sicon-circle">⚙️</div>
+      <div class="sicon-label">CÀI ĐẶT</div>
+    </div>
+  </aside>
+
+  <!-- MAP -->
+  <main class="map-area">
+    <div class="map-bg"></div>
+    <div class="map-svg-wrap">
+      <svg class="map-svg" viewBox="0 0 900 580" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Glow filters -->
+          <filter id="glow-orange" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glow-green" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="shadow-soft">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.15"/>
+          </filter>
+          <!-- Marker gradient -->
+          <radialGradient id="markerGrad" cx="50%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFD700"/>
+            <stop offset="100%" stop-color="#FF6B00"/>
+          </radialGradient>
+          <!-- Road texture pattern -->
+          <pattern id="road-dots" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+            <circle cx="6" cy="6" r="1" fill="rgba(180,195,210,0.6)"/>
+          </pattern>
+        </defs>
+
+        <!-- Background subtle texture -->
+        <rect width="900" height="580" fill="url(#road-dots)" opacity="0.4"/>
+
+        <!-- DECORATIVE LABELS - Area names -->
+        <text x="60" y="100" font-family="Barlow Condensed" font-size="10" fill="rgba(100,130,160,0.5)" letter-spacing="2" font-weight="700">ĐỒNG BỤT</text>
+        <text x="380" y="200" font-family="Barlow Condensed" font-size="10" fill="rgba(100,130,160,0.5)" letter-spacing="2" font-weight="700">ĐÌNH TÚ</text>
+        <text x="620" y="120" font-family="Barlow Condensed" font-size="10" fill="rgba(100,130,160,0.5)" letter-spacing="2" font-weight="700">HỮU BẰNG</text>
+        <text x="750" y="460" font-family="Barlow Condensed" font-size="10" fill="rgba(100,130,160,0.5)" letter-spacing="2" font-weight="700">QUỐC OAI</text>
+
+        <!-- BACKGROUND ROADS (gray, secondary) -->
+        <!-- Vertical roads -->
+        <line x1="200" y1="0" x2="200" y2="580" stroke="rgba(190,205,220,0.7)" stroke-width="6"/>
+        <line x1="420" y1="0" x2="420" y2="580" stroke="rgba(190,205,220,0.5)" stroke-width="4"/>
+        <line x1="650" y1="0" x2="650" y2="580" stroke="rgba(190,205,220,0.6)" stroke-width="5"/>
+        <!-- Horizontal roads -->
+        <line x1="0" y1="160" x2="900" y2="160" stroke="rgba(190,205,220,0.6)" stroke-width="5"/>
+        <line x1="0" y1="350" x2="900" y2="350" stroke="rgba(190,205,220,0.5)" stroke-width="4"/>
+        <line x1="0" y1="480" x2="900" y2="480" stroke="rgba(190,205,220,0.7)" stroke-width="6"/>
+        <!-- Diagonal / curved  -->
+        <path d="M 150 0 Q 300 280 200 580" stroke="rgba(190,205,220,0.4)" stroke-width="4" fill="none"/>
+        <path d="M 0 250 Q 450 320 900 200" stroke="rgba(190,205,220,0.4)" stroke-width="4" fill="none"/>
+
+        <!-- ROAD LABELS -->
+        <text x="82" y="155" font-family="Barlow Condensed" font-size="9" fill="rgba(130,150,170,0.7)" font-weight="600" letter-spacing="1">ĐT420</text>
+        <text x="430" y="340" font-family="Barlow Condensed" font-size="9" fill="rgba(130,150,170,0.7)" font-weight="600" letter-spacing="1">NGHĨA HƯƠNG</text>
+        <text x="600" y="480" font-family="Barlow Condensed" font-size="9" fill="rgba(130,150,170,0.7)" font-weight="600" letter-spacing="1">Đ. BẮC NAM</text>
+        <text x="720" y="340" font-family="Barlow Condensed" font-size="9" fill="rgba(130,150,170,0.7)" font-weight="600" letter-spacing="1">Đ. PHỐ HUYỆN</text>
+
+        <!-- GREEN ZONES (fields/parks) -->
+        <rect x="240" y="380" width="130" height="90" rx="8" fill="rgba(134,198,124,0.25)" stroke="rgba(134,198,124,0.3)" stroke-width="1"/>
+        <text x="305" y="428" font-family="Barlow Condensed" font-size="8" fill="rgba(100,160,100,0.6)" text-anchor="middle">ĐỒNG RUỘNG</text>
+        <rect x="470" y="60" width="100" height="70" rx="8" fill="rgba(134,198,124,0.2)" stroke="rgba(134,198,124,0.3)" stroke-width="1"/>
+
+        <!-- MAIN ROUTE - glowing orange dashed path -->
+        <!-- Route: Home(80,300) → turn right(80,300→200,300) → Hà Trần south(200,300→200,420) → slight right(200,420→310,420) → Nghĩa Hương(310,420→310,350) → Tiểu Ly right(310,350→500,350) → roundabout(500,350→600,480) → Bắc Nam(600,480→760,480) → Phố Huyện right(760,480→760,320) → left(760,320→840,320) → School(840,320) -->
+        
+        <!-- Route shadow (thick glow under) -->
+        <path d="M 80,300 L 200,300 L 200,420 L 310,420 L 310,350 L 500,350 L 600,480 L 760,480 L 760,320 L 840,320"
+              fill="none" stroke="rgba(255,107,0,0.15)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Route base (orange solid thin) -->
+        <path id="route-path" d="M 80,300 L 200,300 L 200,420 L 310,420 L 310,350 L 500,350 L 600,480 L 760,480 L 760,320 L 840,320"
+              fill="none" stroke="#FF6B00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"
+              filter="url(#glow-orange)" opacity="0.9"/>
+
+        <!-- Route dashes animated -->
+        <path d="M 80,300 L 200,300 L 200,420 L 310,420 L 310,350 L 500,350 L 600,480 L 760,480 L 760,320 L 840,320"
+              fill="none" stroke="#FFA040" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+              stroke-dasharray="10 14" class="road-animated"/>
+
+        <!-- DIRECTION ARROWS along route -->
+        <!-- Arrow at 140,300 (going right) -->
+        <polygon points="138,296 148,300 138,304" fill="#FF6B00" opacity="0.8"/>
+        <!-- Arrow at 200,360 (going down) -->
+        <polygon points="196,358 200,370 204,358" fill="#FF6B00" opacity="0.8"/>
+        <!-- Arrow at 255,420 (going right) -->
+        <polygon points="252,416 264,420 252,424" fill="#FF6B00" opacity="0.8"/>
+        <!-- Arrow at 310,385 (going up) -->
+        <polygon points="314,387 310,375 306,387" fill="#FF6B00" opacity="0.8"/>
+        <!-- Arrow at 405,350 (going right) -->
+        <polygon points="402,346 415,350 402,354" fill="#FF6B00" opacity="0.8"/>
+        <!-- Arrow at 555,415 diagonal -->
+        <polygon points="553,418 563,408 567,420" fill="#FF6B00" opacity="0.8"/>
+        <!-- Arrow at 680,480 (going right) -->
+        <polygon points="677,476 690,480 677,484" fill="#FF6B00" opacity="0.8"/>
+        <!-- Arrow at 760,400 going up -->
+        <polygon points="764,402 760,390 756,402" fill="#FF6B00" opacity="0.8"/>
+
+        <!-- ===== HOME MARKER ===== -->
+        <g transform="translate(80,300)">
+          <!-- Ping ring -->
+          <circle cx="0" cy="0" r="20" fill="none" stroke="#00FF7F" stroke-width="2" opacity="0.4" class="ping"/>
+          <!-- Base circle -->
+          <circle cx="0" cy="0" r="22" fill="rgba(0,255,127,0.15)" stroke="#00FF7F" stroke-width="2" filter="url(#glow-green)"/>
+          <circle cx="0" cy="0" r="14" fill="#00FF7F" filter="url(#glow-green)"/>
+          <!-- House icon text -->
+          <text x="0" y="5" text-anchor="middle" font-size="14" fill="#0D1117">🏠</text>
+          <!-- Label -->
+          <rect x="-26" y="-46" width="52" height="20" rx="4" fill="#0D1117" opacity="0.85"/>
+          <text x="0" y="-32" text-anchor="middle" font-family="Barlow Condensed" font-size="9" font-weight="700" fill="#00FF7F" letter-spacing="1">NHÀ</text>
+        </g>
+
+        <!-- ===== SCHOOL MARKER ===== -->
+        <g transform="translate(840,320)">
+          <!-- Ping ring -->
+          <circle cx="0" cy="0" r="22" fill="none" stroke="#00BFFF" stroke-width="2" opacity="0.4" class="ping" style="animation-delay:0.5s"/>
+          <!-- Base -->
+          <circle cx="0" cy="0" r="24" fill="rgba(0,191,255,0.15)" stroke="#00BFFF" stroke-width="2" filter="url(#glow-blue)"/>
+          <circle cx="0" cy="0" r="16" fill="#00BFFF" filter="url(#glow-blue)"/>
+          <text x="0" y="5" text-anchor="middle" font-size="16" fill="#0D1117">🏫</text>
+          <!-- Flag -->
+          <line x1="16" y1="-20" x2="16" y2="-40" stroke="#00BFFF" stroke-width="2" filter="url(#glow-blue)"/>
+          <polygon points="16,-40 28,-35 16,-30" fill="#00BFFF" filter="url(#glow-blue)"/>
+          <!-- Label -->
+          <rect x="-38" y="-52" width="76" height="20" rx="4" fill="#0D1117" opacity="0.85"/>
+          <text x="0" y="-38" text-anchor="middle" font-family="Barlow Condensed" font-size="8" font-weight="700" fill="#00BFFF" letter-spacing="1">THPT QUỐC OAI</text>
+        </g>
+
+        <!-- ===== LANDMARK A: trà chanh bảo phúc ===== -->
+        <!-- On Hà Trần, around (200,350) -->
+        <g class="landmark-dot" transform="translate(200,350)" onclick="showPopup('A')">
+          <circle class="lm-ring" cx="0" cy="0" r="20" fill="rgba(255,107,0,0.12)" stroke="rgba(255,107,0,0.3)" stroke-width="1.5"/>
+          <circle class="lm-inner" cx="0" cy="0" r="13" fill="url(#markerGrad)" filter="url(#glow-orange)"/>
+          <text x="0" y="5" text-anchor="middle" font-family="Bebas Neue" font-size="12" fill="#fff" font-weight="700">A</text>
+          <rect x="-28" y="18" width="56" height="16" rx="3" fill="#0D1117" opacity="0.8"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Barlow Condensed" font-size="7.5" fill="#FFD700" letter-spacing="0.5">TRÀ CHANH</text>
+        </g>
+
+        <!-- ===== LANDMARK B: Phở cổ ===== -->
+        <!-- Around (310,390) on Nghĩa Hương -->
+        <g class="landmark-dot" transform="translate(310,390)" onclick="showPopup('B')">
+          <circle class="lm-ring" cx="0" cy="0" r="20" fill="rgba(255,107,0,0.12)" stroke="rgba(255,107,0,0.3)" stroke-width="1.5"/>
+          <circle class="lm-inner" cx="0" cy="0" r="13" fill="url(#markerGrad)" filter="url(#glow-orange)"/>
+          <text x="0" y="5" text-anchor="middle" font-family="Bebas Neue" font-size="12" fill="#fff" font-weight="700">B</text>
+          <rect x="-22" y="18" width="44" height="16" rx="3" fill="#0D1117" opacity="0.8"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Barlow Condensed" font-size="7.5" fill="#FFD700" letter-spacing="0.5">PHỞ CỔ</text>
+        </g>
+
+        <!-- ===== LANDMARK C: Nhà Hàng Dê Ngon Quán ===== -->
+        <!-- Around (500,400) on Tiểu Ly -->
+        <g class="landmark-dot" transform="translate(480,370)" onclick="showPopup('C')">
+          <circle class="lm-ring" cx="0" cy="0" r="20" fill="rgba(255,107,0,0.12)" stroke="rgba(255,107,0,0.3)" stroke-width="1.5"/>
+          <circle class="lm-inner" cx="0" cy="0" r="13" fill="url(#markerGrad)" filter="url(#glow-orange)"/>
+          <text x="0" y="5" text-anchor="middle" font-family="Bebas Neue" font-size="12" fill="#fff" font-weight="700">C</text>
+          <rect x="-26" y="18" width="52" height="16" rx="3" fill="#0D1117" opacity="0.8"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Barlow Condensed" font-size="7.5" fill="#FFD700" letter-spacing="0.5">DÊ NGON</text>
+        </g>
+
+        <!-- ===== LANDMARK D: Chè cô Hà ===== -->
+        <!-- Around (700,480) on Bắc Nam -->
+        <g class="landmark-dot" transform="translate(700,450)" onclick="showPopup('D')">
+          <circle class="lm-ring" cx="0" cy="0" r="20" fill="rgba(255,107,0,0.12)" stroke="rgba(255,107,0,0.3)" stroke-width="1.5"/>
+          <circle class="lm-inner" cx="0" cy="0" r="13" fill="url(#markerGrad)" filter="url(#glow-orange)"/>
+          <text x="0" y="5" text-anchor="middle" font-family="Bebas Neue" font-size="12" fill="#fff" font-weight="700">D</text>
+          <rect x="-24" y="18" width="48" height="16" rx="3" fill="#0D1117" opacity="0.8"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Barlow Condensed" font-size="7.5" fill="#FFD700" letter-spacing="0.5">CHÈ CÔ HÀ</text>
+        </g>
+
+        <!-- ===== LANDMARK E: Bệnh Viện Quốc Oai ===== -->
+        <!-- Around (760,420) near school -->
+        <g class="landmark-dot" transform="translate(790,400)" onclick="showPopup('E')">
+          <circle class="lm-ring" cx="0" cy="0" r="20" fill="rgba(255,107,0,0.12)" stroke="rgba(255,107,0,0.3)" stroke-width="1.5"/>
+          <circle class="lm-inner" cx="0" cy="0" r="13" fill="url(#markerGrad)" filter="url(#glow-orange)"/>
+          <text x="0" y="5" text-anchor="middle" font-family="Bebas Neue" font-size="12" fill="#fff" font-weight="700">E</text>
+          <rect x="-24" y="18" width="48" height="16" rx="3" fill="#0D1117" opacity="0.8"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Barlow Condensed" font-size="7.5" fill="#FFD700" letter-spacing="0.5">BỆNH VIỆN</text>
+        </g>
+
+        <!-- DISTANCE MARKERS along route -->
+        <g transform="translate(140,285)">
+          <rect x="-18" y="-9" width="36" height="18" rx="3" fill="#0D1117" opacity="0.7"/>
+          <text x="0" y="4" text-anchor="middle" font-family="Barlow Condensed" font-size="9" fill="rgba(255,255,255,0.7)" font-weight="600">0.3KM</text>
+        </g>
+        <g transform="translate(255,435)">
+          <rect x="-20" y="-9" width="40" height="18" rx="3" fill="#0D1117" opacity="0.7"/>
+          <text x="0" y="4" text-anchor="middle" font-family="Barlow Condensed" font-size="9" fill="rgba(255,255,255,0.7)" font-weight="600">3.1KM</text>
+        </g>
+        <g transform="translate(555,465)">
+          <rect x="-20" y="-9" width="40" height="18" rx="3" fill="#0D1117" opacity="0.7"/>
+          <text x="0" y="4" text-anchor="middle" font-family="Barlow Condensed" font-size="9" fill="rgba(255,255,255,0.7)" font-weight="600">5.7KM</text>
+        </g>
+
+        <!-- COMPASS ROSE top-right -->
+        <g transform="translate(860,48)">
+          <circle cx="0" cy="0" r="28" fill="rgba(13,17,23,0.75)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <text x="0" y="-14" text-anchor="middle" font-family="Barlow Condensed" font-size="11" fill="#00FF7F" font-weight="700">N</text>
+          <text x="0" y="20" text-anchor="middle" font-family="Barlow Condensed" font-size="9" fill="rgba(255,255,255,0.4)">S</text>
+          <text x="-16" y="5" text-anchor="middle" font-family="Barlow Condensed" font-size="9" fill="rgba(255,255,255,0.4)">W</text>
+          <text x="16" y="5" text-anchor="middle" font-family="Barlow Condensed" font-size="9" fill="rgba(255,255,255,0.4)">E</text>
+          <line x1="0" y1="-10" x2="0" y2="10" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+          <line x1="-10" y1="0" x2="10" y2="0" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        </g>
+
+        <!-- MAP SCALE bottom-left -->
+        <g transform="translate(20,548)">
+          <line x1="0" y1="0" x2="60" y2="0" stroke="rgba(100,130,160,0.7)" stroke-width="2"/>
+          <line x1="0" y1="-4" x2="0" y2="4" stroke="rgba(100,130,160,0.7)" stroke-width="1.5"/>
+          <line x1="60" y1="-4" x2="60" y2="4" stroke="rgba(100,130,160,0.7)" stroke-width="1.5"/>
+          <text x="30" y="-6" text-anchor="middle" font-family="Barlow Condensed" font-size="8" fill="rgba(100,130,160,0.8)" font-weight="600">2 KM</text>
+        </g>
+
+        <!-- DISTANCE BADGE center -->
+        <g transform="translate(450,290)">
+          <rect x="-42" y="-15" width="84" height="30" rx="6" fill="#0D1117" opacity="0.9" stroke="rgba(255,107,0,0.4)" stroke-width="1"/>
+          <text x="0" y="5" text-anchor="middle" font-family="Bebas Neue" font-size="14" fill="#FF6B00" letter-spacing="2">7.4 KM  •  13 MIN</text>
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <!-- SIDEBAR RIGHT -->
+  <aside class="sidebar-right">
+    <div class="sr-title">THỐNG KÊ</div>
+
+    <div class="stat-card green">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-val green">1,247</div>
+      <div class="sc-label">LƯỢT ĐI</div>
+      <div class="progress-bar"><div class="progress-fill green"></div></div>
+    </div>
+
+    <div class="stat-card orange">
+      <div class="sc-icon">🛣️</div>
+      <div class="sc-val orange">9,228</div>
+      <div class="sc-label">TỔNG KM</div>
+      <div class="progress-bar"><div class="progress-fill orange"></div></div>
+    </div>
+
+    <div class="stat-card blue">
+      <div class="sc-icon">⏱️</div>
+      <div class="sc-val blue">271H</div>
+      <div class="sc-label">TỔNG THỜI GIAN</div>
+      <div class="progress-bar"><div class="progress-fill blue"></div></div>
+    </div>
+
+    <div class="sr-title" style="margin-top:4px">LỘ TRÌNH</div>
+
+    <div class="route-steps">
+      <div class="rstep">
+        <div class="rstep-dot home">🏠</div>
+        <div>
+          <div class="rstep-name">NHÀ</div>
+          <div class="rstep-dist">Điểm xuất phát</div>
+        </div>
+      </div>
+      <div class="rstep">
+        <div class="rstep-dot">A</div>
+        <div>
+          <div class="rstep-name">Đ. Hà Trần</div>
+          <div class="rstep-dist">0.3 km → 2.6 km</div>
+        </div>
+      </div>
+      <div class="rstep">
+        <div class="rstep-dot">B</div>
+        <div>
+          <div class="rstep-name">Nghĩa Hương</div>
+          <div class="rstep-dist">3.1 km</div>
+        </div>
+      </div>
+      <div class="rstep">
+        <div class="rstep-dot">C</div>
+        <div>
+          <div class="rstep-name">Đ. Tiểu Ly</div>
+          <div class="rstep-dist">4.2 km</div>
+        </div>
+      </div>
+      <div class="rstep">
+        <div class="rstep-dot">D</div>
+        <div>
+          <div class="rstep-name">Đ. Bắc Nam</div>
+          <div class="rstep-dist">5.7 km</div>
+        </div>
+      </div>
+      <div class="rstep">
+        <div class="rstep-dot">E</div>
+        <div>
+          <div class="rstep-name">Đ. Phố Huyện</div>
+          <div class="rstep-dist">6.8 km</div>
+        </div>
+      </div>
+      <div class="rstep">
+        <div class="rstep-dot school">🏫</div>
+        <div>
+          <div class="rstep-name">THPT Quốc Oai</div>
+          <div class="rstep-dist">7.4 km — ĐẾN NƠI!</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TRIP LOG -->
+  <section class="trip-log-section">
+    <div class="tl-header">
+      <div class="tl-title">NHẬT KÝ CHUYẾN ĐI</div>
+      <div class="tl-line"></div>
+      <div class="tl-badge">5 MỐC QUAN TRỌNG</div>
+    </div>
+    <div class="timeline">
+      <!-- A -->
+      <div class="tl-item" onclick="showPopup('A')">
+        <div class="tl-card">
+          <div class="tl-card-img">
+            <img src="/mnt/user-data/uploads/z7705602433153_c99d4c1988858ef2a57b995d89b55ca4.jpg" alt="Trà Chanh Bảo Phúc" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="tl-card-img-placeholder" style="display:none">☕</div>
+            <div class="tl-lm-badge">A</div>
+          </div>
+          <div class="tl-card-body">
+            <div class="tl-name">Trà Chanh Bảo Phúc</div>
+            <div class="tl-meta">
+              <span class="tl-chip green">2.6 KM</span>
+              <span class="tl-chip orange">5 MIN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- B -->
+      <div class="tl-item" onclick="showPopup('B')">
+        <div class="tl-card">
+          <div class="tl-card-img">
+            <img src="/mnt/user-data/uploads/z7705602446000_2d9c33b8777378f1fd1cbc62a47b568d.jpg" alt="Phở Cổ" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="tl-card-img-placeholder" style="display:none">🍜</div>
+            <div class="tl-lm-badge">B</div>
+          </div>
+          <div class="tl-card-body">
+            <div class="tl-name">Phở Cổ</div>
+            <div class="tl-meta">
+              <span class="tl-chip green">3.5 KM</span>
+              <span class="tl-chip orange">8 MIN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- C -->
+      <div class="tl-item" onclick="showPopup('C')">
+        <div class="tl-card">
+          <div class="tl-card-img">
+            <img src="/mnt/user-data/uploads/z7705602436134_85542dcb03420e5bdfc3bf65dd725a08.jpg" alt="Nhà Hàng Dê Ngon" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="tl-card-img-placeholder" style="display:none">🍖</div>
+            <div class="tl-lm-badge">C</div>
+          </div>
+          <div class="tl-card-body">
+            <div class="tl-name">Dê Ngon Quán</div>
+            <div class="tl-meta">
+              <span class="tl-chip green">4.5 KM</span>
+              <span class="tl-chip orange">10 MIN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- D -->
+      <div class="tl-item" onclick="showPopup('D')">
+        <div class="tl-card">
+          <div class="tl-card-img">
+            <img src="/mnt/user-data/uploads/z7705602440239_6c837d5d1d7c74ca184fe72349d34fbf.jpg" alt="Chè Cô Hà" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="tl-card-img-placeholder" style="display:none">🍧</div>
+            <div class="tl-lm-badge">D</div>
+          </div>
+          <div class="tl-card-body">
+            <div class="tl-name">Chè Cô Hà Cơ Sở 2</div>
+            <div class="tl-meta">
+              <span class="tl-chip green">5.8 KM</span>
+              <span class="tl-chip orange">13 MIN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- E -->
+      <div class="tl-item" onclick="showPopup('E')">
+        <div class="tl-card">
+          <div class="tl-card-img">
+            <img src="/mnt/user-data/uploads/z7705602444710_69c5a531baa6d6716c23ff4cf10dd471.jpg" alt="Bệnh Viện Quốc Oai" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="tl-card-img-placeholder" style="display:none">🏥</div>
+            <div class="tl-lm-badge">E</div>
+          </div>
+          <div class="tl-card-body">
+            <div class="tl-name">Bệnh Viện Quốc Oai</div>
+            <div class="tl-meta">
+              <span class="tl-chip green">6.5 KM</span>
+              <span class="tl-chip blue">13 MIN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- SCHOOL END -->
+      <div class="tl-item">
+        <div class="tl-card" style="border-color:rgba(0,191,255,0.3)">
+          <div class="tl-card-img" style="background:linear-gradient(135deg,rgba(0,191,255,0.15),rgba(0,191,255,0.05))">
+            <div class="tl-card-img-placeholder">🏫</div>
+          </div>
+          <div class="tl-card-body">
+            <div class="tl-name">THPT Quốc Oai</div>
+            <div class="tl-meta">
+              <span class="tl-chip blue">7.4 KM</span>
+              <span class="tl-chip blue">ĐÍCh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /main-wrap -->
+
+<!-- POPUP OVERLAY -->
+<div class="popup-overlay" id="popupOverlay" onclick="closePopup(event)">
+  <div class="popup-card" id="popupCard">
+    <div class="popup-img-wrap">
+      <img id="popupImg" src="" alt="">
+      <div class="popup-badge" id="popupBadge">A</div>
+      <button class="popup-close" onclick="closePopupDirect()">✕</button>
+    </div>
+    <div class="popup-body">
+      <div class="popup-name" id="popupName"></div>
+      <div class="popup-type" id="popupType"></div>
+      <div class="popup-stats">
+        <div class="pstat">
+          <div class="pstat-val" id="popupDist"></div>
+          <div class="pstat-label">KHOẢNG CÁCH</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val" id="popupTime"></div>
+          <div class="pstat-label">THỜI GIAN</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val" id="popupRating"></div>
+          <div class="pstat-label">ĐÁNH GIÁ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const landmarks = {
+  A: {
+    name: 'Trà Chanh Bảo Phúc',
+    type: '☕ Quán cà phê — Đường Hà Trần',
+    dist: '2.6KM',
+    time: '5 MIN',
+    rating: '5.0★',
+    img: '/mnt/user-data/uploads/z7705602433153_c99d4c1988858ef2a57b995d89b55ca4.jpg'
+  },
+  B: {
+    name: 'Phở Cổ',
+    type: '🍜 Nhà hàng — Nghĩa Hương',
+    dist: '3.5KM',
+    time: '8 MIN',
+    rating: '4.5★',
+    img: '/mnt/user-data/uploads/z7705602446000_2d9c33b8777378f1fd1cbc62a47b568d.jpg'
+  },
+  C: {
+    name: 'Nhà Hàng Dê Ngon Quán',
+    type: '🍖 Nhà hàng — Đ. Bắc Nam',
+    dist: '4.5KM',
+    time: '10 MIN',
+    rating: '4.2★',
+    img: '/mnt/user-data/uploads/z7705602436134_85542dcb03420e5bdfc3bf65dd725a08.jpg'
+  },
+  D: {
+    name: 'Chè Cô Hà Cơ Sở 2',
+    type: '🍧 Quán chè — Đ. Phố Huyện',
+    dist: '5.8KM',
+    time: '13 MIN',
+    rating: '3.0★',
+    img: '/mnt/user-data/uploads/z7705602440239_6c837d5d1d7c74ca184fe72349d34fbf.jpg'
+  },
+  E: {
+    name: 'Bệnh Viện Quốc Oai',
+    type: '🏥 Bệnh viện — Mở cửa 24/7',
+    dist: '6.5KM',
+    time: '13 MIN',
+    rating: '2.8★',
+    img: '/mnt/user-data/uploads/z7705602444710_69c5a531baa6d6716c23ff4cf10dd471.jpg'
+  }
+};
+
+function showPopup(id) {
+  const lm = landmarks[id];
+  document.getElementById('popupBadge').textContent = id;
+  document.getElementById('popupImg').src = lm.img;
+  document.getElementById('popupName').textContent = lm.name;
+  document.getElementById('popupType').textContent = lm.type;
+  document.getElementById('popupDist').textContent = lm.dist;
+  document.getElementById('popupTime').textContent = lm.time;
+  document.getElementById('popupRating').textContent = lm.rating;
+  document.getElementById('popupOverlay').classList.add('active');
+}
+
+function closePopup(e) {
+  if (e.target === document.getElementById('popupOverlay')) {
+    document.getElementById('popupOverlay').classList.remove('active');
+  }
+}
+
+function closePopupDirect() {
+  document.getElementById('popupOverlay').classList.remove('active');
+}
+</script>
+</body>
+</html>
